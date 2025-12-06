@@ -1,14 +1,199 @@
-\documentclass{article}
-\usepackage{graphicx} % Required for inserting images
+% Keying Dai - Artistic Resume
+% Compile with XeLaTeX for best results
+% Color palette: Light blue theme
 
-\title{Keying_Resume}
-\author{Keying Dai}
-\date{October 2025}
+\documentclass[1pt,letterpaper]{article}
+
+% Packages
+\usepackage[top=0.6cm, bottom=0.6cm, left=1.2cm, right=1.2cm]{geometry}
+\usepackage{fontspec}
+\usepackage[protrusion=true]{microtype}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{fontawesome5}
+\usepackage{tikz}
+\usepackage[most]{tcolorbox}
+\usepackage{paracol}
+\usepackage{enumitem}
+\usepackage{ragged2e}
+\usepackage{setspace}
+
+% Color Definitions - Light Blue Palette
+\definecolor{KeyBlue}{HTML}{6EC1E4}
+\definecolor{KeyBlueDark}{HTML}{3A80A4}
+\definecolor{KeyBlueLight}{HTML}{EAF7FE}
+\definecolor{TextDark}{HTML}{333333}
+\definecolor{DividerGray}{HTML}{CEDBE6}
+
+% Font Setup
+\setmainfont{TeX Gyre Heros}
+\setsansfont{TeX Gyre Heros}
+
+% Hyperlink Setup
+\hypersetup{
+    colorlinks=true,
+    linkcolor=KeyBlueDark,
+    urlcolor=KeyBlueDark,
+    pdfborder={0 0 0},
+}
+
+% Remove page numbers
+\pagestyle{empty}
+
+% Custom spacing
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setstretch{0.95}
+
+% Custom Commands
+% Section Title with underline
+\newcommand{\sectiontitle}[1]{%
+    \vspace{1pt}
+    {\normalsize\bfseries\color{KeyBlue}#1}
+    \par
+    \tikz{\draw[KeyBlueDark, line width=0.6pt] (0,0) -- (\linewidth,0);}
+    \par
+}
+
+% Link Pill for portfolio links
+\newcommand{\linkpill}[3]{%
+    \tcbox[
+        on line,
+        arc=3mm,
+        colback=KeyBlueLight,
+        colframe=KeyBlue,
+        boxrule=0.5pt,
+        left=2pt,
+        right=2pt,
+        top=1pt,
+        bottom=1pt,
+        boxsep=0pt
+    ]{%
+        \href{#2}{\color{KeyBlueDark}\small\textbf{#1~#3}}%
+    }%
+}
+
+% Skill Chip
+\newcommand{\skillchip}[1]{%
+    \tcbox[
+        on line,
+        arc=2mm,
+        colback=KeyBlueLight,
+        colframe=KeyBlue,
+        boxrule=0.5pt,
+        left=1pt,
+        right=1pt,
+        top=2pt,
+        bottom=2pt,
+        boxsep=0pt
+    ]{%
+        \color{TextDark}\small#1%
+    }%
+}
+
+% Experience Item
+\newcommand{\experienceitem}[4]{%
+    \textbf{\color{KeyBlueDark}#1} \hfill \textit{\color{gray}\small#2}\\
+    \textit{#3}\\
+    #4
+    \vspace{1pt}
+}
 
 \begin{document}
 
-\maketitle
+% Header with gradient effect
+\begin{tcolorbox}[
+    enhanced,
+    colback=KeyBlueLight,
+    colframe=KeyBlue,
+    boxrule=0pt,
+    arc=0mm,
+    left=10pt,
+    right=10pt,
+    top=3pt,
+    bottom=3pt,
+    width=\textwidth,
+    enlarge left by=-1.6cm,
+    enlarge right by=-1.6cm,
+]
+\begin{minipage}[t]{0.58\textwidth}
+    {\LARGE\bfseries\color{KeyBlueDark}KEYING DAI}\\[2pt]
+    {\normalsize\color{TextDark}Experimental Animation Student | 3D Animator | VR/AR | UI/UX}
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.38\textwidth}
+    \raggedleft
+    {\footnotesize\color{TextDark}
+    \faEnvelope~\href{mailto:keyingd@ocadu.ca}{keyingd@ocadu.ca}\\
+    \faEnvelope~\href{mailto:keyingdwork@gmail.com}{keyingdwork@gmail.com}\\
+    \faPhone~\href{tel:4389218452}{438-921-8452}\\
+    \faMapMarker*~202-5120 Av. Macdonald, Montreal, QC H3X 2V6}
+\end{minipage}
+\end{tcolorbox}
 
-\section{Introduction}
+% Portfolio Links Grid
+\begin{center}
+\linkpill{\faGlobe}{https://whykeyday.github.io/final/index.html}{Portfolio}~
+\linkpill{\faLinkedin}{https://www.linkedin.com/in/keying-dai-a85540297/}{LinkedIn}~
+\linkpill{\faYoutube}{https://www.youtube.com/@keyingdai}{YouTube}~
+\linkpill{\faPalette}{https://www.artstation.com/keyingdai}{ArtStation}~
+\linkpill{\faGamepad}{https://keyinggamedesign.itch.io/}{Game Design}~
+\linkpill{\faCube}{https://whykeyday.github.io/final/3d-viewer.html}{3D Art}~
+\linkpill{\faCubes}{https://whykeyday.github.io/final/install/index.html}{Installation}~
+\linkpill{\faPenNib}{https://whykeyday.github.io/final/2D/index.html}{2D Art}~
+\linkpill{\faObjectGroup}{https://lifebeyondsuperapp.wixsite.com/beyondlife}{UI/UX}
+\end{center}
+
+
+% Single Column Layout for Content-Rich Resume
+\sectiontitle{WORK EXPERIENCE}
+
+\textbf{\color{KeyBlueDark}Empowered Futures} \hfill \textit{\color{gray}\small Aug 2024 -- Present}\\
+\textit{\small 3D Animator · Permanent Part-time · Toronto, Ontario, Canada · Remote}\\[1pt]
+{\small Contributed to various 3D multimedia projects utilizing Adobe Suite and Autodesk Maya to create vibrant animations. Designed promotional materials including brochures and presentations to support initiatives focused on mental health and personal growth. Collaborated with a multidisciplinary team to make a positive impact on the lives of young adults.}\\[6pt]
+
+\textbf{\color{KeyBlueDark}OCAD University \& French Embassy} \hfill \textit{\color{gray}\small Sep 2024}\\
+\textit{\small VR Exhibition Assistant · Best of Cannes Festival Exhibition · 100 McCaul, Toronto}\\[1pt]
+{\small Recommended by Associate Professor Philippe Blanchard (Chair of Experimental Animation) to facilitate VR exhibition from the Best of Cannes Festival. Responsibilities included setting up exhibition daily, managing VR equipment maintenance, handling box office bookings and guest intake, sanitizing VR headsets, assisting with opening reception setup, and teardown at day's end.}\\[6pt]
+
+\sectiontitle{PROJECTS}
+
+\textbf{\color{KeyBlueDark}\href{https://lifebeyondsuperapp.wixsite.com/beyondlife}{Beyond Life}} \textit{\small (UI/UX prototype, Wix, UXPressia, Mockflow, Justinmind/Figma)}\\[1pt]
+{\small Designed a healthy app for health tracking, recording, and advice based on status. Covered the entire design process from initial idea, brainstorming, research, analysis, and surveys to creating personas, user stories, user flows, app flowcharts, wireframes, design materials, color palettes, typography, and finalizing the prototype.}\\[2pt]
+
+\textbf{\color{KeyBlueDark}\href{https://whykeyday.github.io/final/index.html}{My Virtual Gallery}} \textit{\small (VR project; Meta Quest, Unity, Steam VR)}\\[1pt]
+{\small A virtual gallery tour available on VR setups showcasing various projects like 3D modeling, animations, and Unity projects, with an interactive exhibit for item examination.}\\[2pt]
+
+\textbf{\color{KeyBlueDark}Squirrel Wonderland} \textit{\small (AR project; Meta Spark Studio)}\\[1pt]
+{\small An AR interactive pop-up app created using Meta Spark Studio, featuring logic Patch Editor for scoring, collisions, and game-over functionality.}\\[2pt]
+
+\textbf{\color{KeyBlueDark}Spaceship in Candy World} \textit{\small (3D modeling; Maya)}\\[1pt]
+{\small A project using Maya's particle tools to create a spaceship and characters, including a candy planet and donuts planet.}\\[2pt]
+
+\textbf{\color{KeyBlueDark}Skating Pop Girl} \textit{\small (3D Modeling; Maya)}\\[1pt]
+{\small A Chinese-style "blind box doll" animated with a skating theme, incorporating traditional Chinese costume, zodiac tiger, and fox elements. Involved designing, modeling, retopology, rigging, skinning, animation, and rendering.}\\[2pt]
+
+\textbf{\color{KeyBlueDark}Trompe L'oeil} \textit{\small (3D Animation; Blender)}\\[1pt]
+{\small An auto-stereoscopy animation in Blender that creates depth and 3D effects viewable without external aids.}\\[6pt]
+
+\sectiontitle{EDUCATION}
+
+\textbf{\color{KeyBlueDark}OCAD University} \hfill \textit{\color{gray}\small Sep 2023 -- Present}\\
+{\small\textit{BFA (Hons) Experimental Animation · Toronto, Canada · GPA: 3.4}}\\[1pt]
+{\small Experience in 2D and 3D animation/modeling, VR/AR design, UI/UX design, installation art, illustration art, and video editing.}\\[6pt]
+
+\sectiontitle{SKILLS}
+
+{\small\textbf{\color{KeyBlueDark}3D \& Animation:} Maya, Blender, Adobe Substance 3D Painter, 3D Max, Wondershare Filmora, Mudbox}\\[2pt]
+{\small\textbf{\color{KeyBlueDark}Game Engines:} Unity, Unreal Engine, Meta Quest/Spark Studio, Styli，GameMaker, Twine}\\[2pt]
+{\small\textbf{\color{KeyBlueDark}2D \& Design:} Adobe Photoshop, Adobe Illustrator, Procreate, Procreate Dreams, Nomad, Toon Boom Harmony}\\[2pt]
+{\small\textbf{\color{KeyBlueDark}Multimedia:} Aero, iMovie, Scaniverse, Microsoft 365 Office, Masterpiecce Studio Pro}\\[2pt]
+{\small\textbf{\color{KeyBlueDark}Specializations:} VR/AR Development, UI/UX Design, Installation Art, 3D Modeling \& Animation}
+
+
+% Footer note (optional decorative element)
+\begin{center}
+\tikz{\draw[KeyBlue, line width=0.3pt] (0,0) -- (2.5cm,0);}
+\end{center}
 
 \end{document}
